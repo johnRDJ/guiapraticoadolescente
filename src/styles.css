@@ -673,7 +673,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
 .bonus-access-badge { position: absolute; z-index: 1; top: 11.5%; right: 18%; width: clamp(28px, 14%, 38px); height: clamp(28px, 14%, 38px); padding: 3px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--site-tone-209); border-radius: 50%; outline: 2px solid var(--site-tone-210); background: var(--site-tone-211); color: var(--site-tone-212); box-shadow: 0 3px 10px var(--site-tone-213); text-align: center; font-size: 5px; font-weight: 800; letter-spacing: .015em; line-height: 1.05; }
 @media (max-width: 640px) { .bonus-access-badge { width: 29px; height: 29px; font-size: 4px; } }
 
-.hero__mockup { width: min(100%, 380px); height: auto; aspect-ratio: 1 / 1; object-fit: contain; margin: 22px auto 24px; }
+.hero__mockup { width: min(100%, 380px); height: auto; aspect-ratio: 1200 / 758; object-fit: contain; margin: 22px auto 24px; }
 .hero__note { flex-wrap: wrap; }
 @media (max-width: 640px) { .hero__mockup { width: min(100%, 340px); margin: 20px auto; } }
 

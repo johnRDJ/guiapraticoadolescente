@@ -6,9 +6,9 @@ describe("Preserved offer conditions", () => {
     expect(offerDetails.originalPrice).toBe(97);
     expect(formatOfferPrice(offerDetails.originalPrice)).toBe("97,00");
   });
-  it("keeps the promotional price at R$ 24,97", () => {
-    expect(offerDetails.promotionalPrice).toBe(24.97);
-    expect(formatOfferPrice(offerDetails.promotionalPrice)).toBe("24,97");
+  it("keeps the promotional price at R$ 27,00", () => {
+    expect(offerDetails.promotionalPrice).toBe(27);
+    expect(formatOfferPrice(offerDetails.promotionalPrice)).toBe("27,00");
   });
   it("keeps the guarantee at 14 days", () => {
     expect(offerDetails.guaranteeDays).toBe(14);

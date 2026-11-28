@@ -4,8 +4,7 @@ import { SalesFooter } from "@/components/sales-footer";
 import { TestimonialsCarousel } from "@/components/testimonials-carousel";
 import { GuidePreviewCarousel } from "@/components/guide-preview-carousel";
 import { OfferBar } from "@/components/offer-bar";
-import heroMockupAssetPointer from "@/assets/hero-mockup.webp";
-const heroMockupAsset = heroMockupAssetPointer;
+import heroMockupAsset from "@/assets/hero-mockup.webp";
 import authorPhotoPointer from "@/assets/autora-annie.webp";
 const authorPhoto = authorPhotoPointer;
 import bonus01AssetPointer from "@/assets/bonus-01-checklist.webp";
@@ -85,7 +84,7 @@ function ProductImage({
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Adolescente na Prática | Guia para psicólogos e terapeutas" },
-    { name: "description", content: "Guia prático para psicólogos e terapeutas atenderem adolescentes: o que observar, perguntar e como conduzir as primeiras sessões. R$ 24,97 + 5 bônus." },
+    { name: "description", content: "Guia prático para psicólogos e terapeutas atenderem adolescentes: o que observar, perguntar e como conduzir as primeiras sessões. R$ 27 + 5 bônus." },
     { property: "og:title", content: "Adolescente na Prática | Guia para psicólogos e terapeutas" },
     { property: "og:description", content: "Saiba conduzir as primeiras sessões quando o adolescente fica em silêncio ou responde “não sei”. Guia digital + 4 ferramentas bônus." },
     { property: "og:type", content: "website" },
@@ -106,7 +105,7 @@ function Home() {
         <div className="hero__glow hero__glow--two" aria-hidden="true" />
         <div className="hero__content">
           <h1 id="hero-title">Guia prático para psicólogos e terapeutas <span>atenderem adolescentes</span></h1>
-          <img className="hero__mockup" src={heroMockupAsset} width="500" height="500" alt="Livro do Guia Prático para Atender Adolescentes" fetchPriority="high" />
+          <img className="hero__mockup" src={heroMockupAsset} width="1200" height="758" alt="Kit do Guia Prático para Atender Adolescentes com os 5 bônus" fetchPriority="high" />
           <p className="hero__subtitle">
             Tenha mais clareza para estruturar os atendimentos, investigar diferentes áreas da vida do adolescente e conduzir a primeira sessão com mais segurança.
           </p>
@@ -191,7 +190,7 @@ function Home() {
         </div>
         <div className="dark-offer__card">
           <h3>GUIA PRÁTICO COMPLETO + 5 BÔNUS</h3>
-          <img src={heroMockupAsset} alt="Livro do Guia Prático para Atender Adolescentes" className="dark-offer__mockup" width="500" height="500" loading="lazy" decoding="async" />
+          <img src={heroMockupAsset} alt="Kit do Guia Prático para Atender Adolescentes com os 5 bônus" className="dark-offer__mockup" width="1200" height="758" loading="lazy" decoding="async" />
           <p className="dark-offer__old">De <s>R$ {formatOfferPrice(offerDetails.originalPrice)}</s> por apenas</p>
           <div className="dark-offer__price"><span>R$</span><strong>{formatOfferPrice(offerDetails.promotionalPrice)}</strong></div>
           <hr />
