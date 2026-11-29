@@ -556,6 +556,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
   .hero { min-height: 420px; padding: 60px 20px 38px; }
   .hero h1 { margin-top: 19px; font-size: clamp(36px, 10vw, 49px); letter-spacing: -.055em; }
   .hero__subtitle { max-width: 430px; font-size: 14px; }
+  .hero__actions { margin-top: 10px; }
   .hero__scroll { margin-top: 36px; }
   .section { padding: 67px 18px; }
   .section-heading { margin-bottom: 28px; }
@@ -673,9 +674,19 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
 .bonus-access-badge { position: absolute; z-index: 1; top: 11.5%; right: 18%; width: clamp(28px, 14%, 38px); height: clamp(28px, 14%, 38px); padding: 3px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--site-tone-209); border-radius: 50%; outline: 2px solid var(--site-tone-210); background: var(--site-tone-211); color: var(--site-tone-212); box-shadow: 0 3px 10px var(--site-tone-213); text-align: center; font-size: 5px; font-weight: 800; letter-spacing: .015em; line-height: 1.05; }
 @media (max-width: 640px) { .bonus-access-badge { width: 29px; height: 29px; font-size: 4px; } }
 
-.hero__mockup { width: min(100%, 380px); height: auto; aspect-ratio: 1200 / 758; object-fit: contain; margin: 22px auto 24px; }
+.hero__mockup { width: min(100%, 300px); height: auto; aspect-ratio: 1 / 1; object-fit: contain; margin: 22px auto 24px; }
 .hero__note { flex-wrap: wrap; }
-@media (max-width: 640px) { .hero__mockup { width: min(100%, 340px); margin: 20px auto; } }
+/* Mobile: the mockup PNG carries a large transparent border (top 17.62%, bottom 14.27%
+   of its own height), so the vertical margins are pulled back by that exact amount to
+   leave ~8px of visible space above and below the box. */
+@media (max-width: 640px) {
+  .hero__mockup {
+    width: min(100%, 340px);
+    height: auto;
+    margin-top: calc(-6px - 0.1762 * min(100%, 340px));
+    margin-bottom: calc(8px - 0.1427 * min(100%, 340px));
+  }
+}
 
 /* Dark offer section */
 :root {
@@ -733,7 +744,17 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
 @media (max-width: 640px) {
   .dark-offer__card { padding: 24px 18px 20px; }
   .dark-offer__card h3 { font-size: 1.05rem; }
-  .dark-offer__mockup { max-width: 230px; }
+  /* The mockup PNG carries a transparent border (17.62% of its height on top, 14.27%
+     below), so the vertical margins are pulled back by that exact amount to leave ~8px
+     of visible space above and below the box. Width = 70% of the card's own width
+     (the card spans viewport - 32px of section padding), capped at 280px. */
+  .dark-offer__mockup {
+    width: min(70vw - 22.4px, 280px);
+    max-width: 280px;
+    height: auto;
+    margin-top: calc(-10px - 0.1762 * min(70vw - 22.4px, 280px));
+    margin-bottom: calc(8px - 0.1427 * min(70vw - 22.4px, 280px));
+  }
   .dark-offer__price strong { font-size: 3.9rem; }
   .dark-offer__list { gap: 11px; }
   .dark-offer__list li { font-size: 0.875rem; }

@@ -105,7 +105,7 @@ function Home() {
         <div className="hero__glow hero__glow--two" aria-hidden="true" />
         <div className="hero__content">
           <h1 id="hero-title">Guia prático para psicólogos e terapeutas <span>atenderem adolescentes</span></h1>
-          <img className="hero__mockup" src={heroMockupAsset} width="1200" height="758" alt="Kit do Guia Prático para Atender Adolescentes com os 5 bônus" fetchPriority="high" />
+          <img className="hero__mockup" src={heroMockupAsset} width="1254" height="1254" alt="Kit do Guia Prático para Atender Adolescentes com os 5 bônus" fetchPriority="high" />
           <p className="hero__subtitle">
             Tenha mais clareza para estruturar os atendimentos, investigar diferentes áreas da vida do adolescente e conduzir a primeira sessão com mais segurança.
           </p>
@@ -113,7 +113,7 @@ function Home() {
             <a className="cta-button" href="#oferta">
               <span>QUERO GARANTIR MEU ACESSO</span>
             </a>
-            <p className="hero__note"><Zap size={14} fill="currentColor" /> ACESSO IMEDIATO <span>+</span> <Gift size={14} /> BÔNUS GRATUITOS
+            <p className="hero__note"><Zap size={14} fill="currentColor" /> ACESSO IMEDIATO <span>+</span> <Gift size={14} /> 5 BÔNUS GRATUITOS
             </p>
           </div>
         </div>
@@ -190,7 +190,7 @@ function Home() {
         </div>
         <div className="dark-offer__card">
           <h3>GUIA PRÁTICO COMPLETO + 5 BÔNUS</h3>
-          <img src={heroMockupAsset} alt="Kit do Guia Prático para Atender Adolescentes com os 5 bônus" className="dark-offer__mockup" width="1200" height="758" loading="lazy" decoding="async" />
+          <img src={heroMockupAsset} alt="Kit do Guia Prático para Atender Adolescentes com os 5 bônus" className="dark-offer__mockup" width="1254" height="1254" loading="lazy" decoding="async" />
           <p className="dark-offer__old">De <s>R$ {formatOfferPrice(offerDetails.originalPrice)}</s> por apenas</p>
           <div className="dark-offer__price"><span>R$</span><strong>{formatOfferPrice(offerDetails.promotionalPrice)}</strong></div>
           <hr />
