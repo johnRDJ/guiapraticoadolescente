@@ -676,7 +676,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
 
 .hero__mockup { width: min(100%, 300px); height: auto; aspect-ratio: 1 / 1; object-fit: contain; margin: 22px auto 24px; }
 .hero__note { flex-wrap: wrap; }
-/* Mobile: the mockup PNG carries a large transparent border (top 17.62%, bottom 14.27%
+/* Mobile: the mockup PNG carries a large transparent border (top 17.62%, bottom 15.47%
    of its own height), so the vertical margins are pulled back by that exact amount to
    leave ~8px of visible space above and below the box. */
 @media (max-width: 640px) {
@@ -684,7 +684,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
     width: min(100%, 340px);
     height: auto;
     margin-top: calc(-6px - 0.1762 * min(100%, 340px));
-    margin-bottom: calc(8px - 0.1427 * min(100%, 340px));
+    margin-bottom: calc(8px - 0.1547 * min(100%, 340px));
   }
 }
 
@@ -744,7 +744,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
 @media (max-width: 640px) {
   .dark-offer__card { padding: 24px 18px 20px; }
   .dark-offer__card h3 { font-size: 1.05rem; }
-  /* The mockup PNG carries a transparent border (17.62% of its height on top, 14.27%
+  /* The mockup PNG carries a transparent border (17.62% of its height on top, 15.47%
      below), so the vertical margins are pulled back by that exact amount to leave ~8px
      of visible space above and below the box. Width = 70% of the card's own width
      (the card spans viewport - 32px of section padding), capped at 280px. */
@@ -753,7 +753,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
     max-width: 280px;
     height: auto;
     margin-top: calc(-10px - 0.1762 * min(70vw - 22.4px, 280px));
-    margin-bottom: calc(8px - 0.1427 * min(70vw - 22.4px, 280px));
+    margin-bottom: calc(8px - 0.1547 * min(70vw - 22.4px, 280px));
   }
   .dark-offer__price strong { font-size: 3.9rem; }
   .dark-offer__list { gap: 11px; }
