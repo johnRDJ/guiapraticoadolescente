@@ -12,7 +12,7 @@ const page19Image = page19ImagePointer;
 const pages = [
   { page: 5, caption: "A primeira sessão", width: 1055, height: 1491, src: page5Image },
   { page: 17, caption: "Da queixa à direção de investigação", width: 1357, height: 1920, src: page17Image },
-  { page: 19, caption: "Organização do caso", width: 1024, height: 1536, src: page19Image },
+  { page: 19, caption: "Uma estrutura simples", width: 1024, height: 1536, src: page19Image },
   { page: 9, caption: "Quando ele responde ‘não sei’", width: 1024, height: 1536, src: page9Image },
 ];
 
