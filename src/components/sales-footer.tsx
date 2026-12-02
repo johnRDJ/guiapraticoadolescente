@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+const links = ["Termos de Uso", "Política de Privacidade", "Suporte"];
 
 export function SalesFooter() {
   return (
@@ -6,30 +6,12 @@ export function SalesFooter() {
       <div className="footer-inner">
         <p className="footer-name">Annie Vasconcelos</p>
         <nav className="footer-nav" aria-label="Informações legais e suporte">
-          <span className="footer-nav__item">
-            <span className="footer-nav__link">Termos de Uso</span>
-          </span>
-          <span className="footer-nav__item">
-            <span className="footer-nav__dot" aria-hidden="true">•</span>
-            <Link to="/politica-de-privacidade" className="footer-nav__link" suppressHydrationWarning>
-              Política de Privacidade
-            </Link>
-          </span>
-          <span className="footer-nav__item">
-            <span className="footer-nav__dot" aria-hidden="true">•</span>
-            <Link
-              to="/politica-de-privacidade"
-              hash="preferencias-de-privacidade"
-              className="footer-nav__link"
-              suppressHydrationWarning
-            >
-              Preferências de privacidade
-            </Link>
-          </span>
-          <span className="footer-nav__item">
-            <span className="footer-nav__dot" aria-hidden="true">•</span>
-            <span className="footer-nav__link">Suporte</span>
-          </span>
+          {links.map((label, i) => (
+            <span className="footer-nav__item" key={label}>
+              {i > 0 && <span className="footer-nav__dot" aria-hidden="true">•</span>}
+              <span className="footer-nav__link">{label}</span>
+            </span>
+          ))}
         </nav>
         <hr className="footer-divider" />
         <p className="ethical-note">
