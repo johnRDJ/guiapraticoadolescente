@@ -6,12 +6,12 @@ describe("Preserved offer conditions", () => {
     expect(offerDetails.originalPrice).toBe(97);
     expect(formatOfferPrice(offerDetails.originalPrice)).toBe("97,00");
   });
-  it("keeps the promotional price at R$ 27,00", () => {
-    expect(offerDetails.promotionalPrice).toBe(27);
-    expect(formatOfferPrice(offerDetails.promotionalPrice)).toBe("27,00");
+  it("keeps the promotional price at R$ 24,97", () => {
+    expect(offerDetails.promotionalPrice).toBe(24.97);
+    expect(formatOfferPrice(offerDetails.promotionalPrice)).toBe("24,97");
   });
-  it("keeps the guarantee at 14 days", () => {
-    expect(offerDetails.guaranteeDays).toBe(14);
+  it("keeps the guarantee at 7 days", () => {
+    expect(offerDetails.guaranteeDays).toBe(7);
   });
   it("includes five complimentary materials", () => {
     expect(offerDetails.bonusCount).toBe(5);
@@ -29,8 +29,8 @@ describe("Preserved offer conditions", () => {
     expect(offerItems.join(" ")).not.toMatch(/objetivos terapêuticos|não sei/);
   });
   it("keeps the three compact assurances below the purchase button", () => {
-    expect(offerAssurances).toEqual(["ACESSO IMEDIATO", "COMPRA 100% SEGURA", "14 DIAS DE GARANTIA"]);
-    expect(offerAssurances.join(" • ")).toBe("ACESSO IMEDIATO • COMPRA 100% SEGURA • 14 DIAS DE GARANTIA");
+    expect(offerAssurances).toEqual(["ACESSO IMEDIATO", "COMPRA 100% SEGURA", "7 DIAS DE GARANTIA"]);
+    expect(offerAssurances.join(" • ")).toBe("ACESSO IMEDIATO • COMPRA 100% SEGURA • 7 DIAS DE GARANTIA");
     expect(offerAssurances.some((item) => item.includes("\n"))).toBe(false);
   });
 });

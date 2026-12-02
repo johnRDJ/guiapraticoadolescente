@@ -1,7 +1,7 @@
 export const offerDetails = {
   originalPrice: 97,
-  promotionalPrice: 27,
-  guaranteeDays: 14,
+  promotionalPrice: 24.97,
+  guaranteeDays: 7,
   bonusCount: 5,
   checkoutUrl: "https://pay.cakto.com.br/pwcar69_1217800",
 } as const;

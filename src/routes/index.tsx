@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SalesFooter } from "@/components/sales-footer";
-import { TestimonialsCarousel } from "@/components/testimonials-carousel";
+import { TestimonialsComments } from "@/components/testimonials-comments";
 import { GuidePreviewCarousel } from "@/components/guide-preview-carousel";
 import { OfferBar } from "@/components/offer-bar";
 import heroMockupAsset from "@/assets/hero-mockup.webp";
@@ -84,7 +84,7 @@ function ProductImage({
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Adolescente na Prática | Guia para psicólogos e terapeutas" },
-    { name: "description", content: "Guia prático para psicólogos e terapeutas atenderem adolescentes: o que observar, perguntar e como conduzir as primeiras sessões. R$ 27 + 5 bônus." },
+    { name: "description", content: "Guia prático para psicólogos e terapeutas atenderem adolescentes: o que observar, perguntar e como conduzir as primeiras sessões. R$ 24,97 + 5 bônus." },
     { property: "og:title", content: "Adolescente na Prática | Guia para psicólogos e terapeutas" },
     { property: "og:description", content: "Saiba conduzir as primeiras sessões quando o adolescente fica em silêncio ou responde “não sei”. Guia digital + 4 ferramentas bônus." },
     { property: "og:type", content: "website" },
@@ -180,7 +180,7 @@ function Home() {
           <h2 id="testimonials-title">O que dizem os profissionais <span>que já utilizam o guia</span></h2>
           <p>Veja o depoimento de quem já adquiriu e aplicou as ferramentas práticas do guia.</p>
         </div>
-        <TestimonialsCarousel />
+        <TestimonialsComments />
       </section>
 
       <section id="oferta" className="dark-offer" aria-labelledby="offer-title">
@@ -202,7 +202,6 @@ function Home() {
             {bonuses.map((bonus, i) => <li key={bonus.number}><Gift size={14} /> <span>BÔNUS {i + 1}: {bonus.title.toUpperCase()}</span></li>)}
           </ul>
           <hr />
-          {/* UTMs are appended by the Utmify script; no duplicate handling here. */}
           <a className="cta-button dark-offer__cta" href={checkoutUrl} target="_blank" rel="noopener noreferrer"
             suppressHydrationWarning>
             <span>QUERO GARANTIR MEU ACESSO</span>
@@ -235,9 +234,9 @@ function Home() {
       <section className="section guarantee-section" aria-label="Garantia da oferta">
         <div className="guarantee-card">
           <div className="guarantee-copy">
-            <div className="guarantee-seal"><span>14</span><small>DIAS</small></div>
+            <div className="guarantee-seal"><span>{offerDetails.guaranteeDays}</span><small>DIAS</small></div>
             <div className="guarantee-text">
-              <h2>Garantia de 14 dias</h2>
+              <h2>Garantia de {offerDetails.guaranteeDays} dias</h2>
               <p>Testou e não gostou? Devolvemos todo o seu dinheiro. Risco zero para você.</p>
             </div>
           </div>

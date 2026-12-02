@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { utmifyPixelScript } from "../lib/utmify-pixel";
 
 function NotFoundComponent() {
   return (
@@ -92,6 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
@@ -105,20 +105,6 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <head>
         <HeadContent />
-        {/* Rastreamento de UTMs da Utmify */}
-        <script
-          src="https://cdn.utmify.com.br/scripts/utms/latest.js"
-          data-utmify-prevent-xcod-sck=""
-          data-utmify-prevent-subids=""
-          async
-          defer
-        />
-        {/* Pixel de eventos da Utmify (código oficial fornecido pelo usuário) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: utmifyPixelScript,
-          }}
-        />
       </head>
       <body>
         {children}
