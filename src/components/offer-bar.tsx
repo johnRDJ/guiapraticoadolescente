@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import type { ReactElement } from "react";
 import { Zap } from "lucide-react";
 import { advanceCycleEnd, CYCLE_END_KEY, formatRemaining, getCountdownStorage, loadCycleEnd, persistCycleEnd, remainingUntil } from "@/lib/offer-countdown";
 
 // Cyclic countdown: starts at 11:00:00, ticks down every second and restarts at 00:00:00.
 // Restore the persisted deadline before displaying any time, avoiding a false 11-hour reset.
-export function OfferBar() {
+export function OfferBar(): ReactElement {
   const [label, setLabel] = useState("--:--:--");
 
   useEffect(() => {
@@ -20,11 +21,15 @@ export function OfferBar() {
       setLabel(formatRemaining(remainingUntil(cycleEnd, now)));
     };
     const sync = () => {
-      if (storage) cycleEnd = loadCycleEnd(Date.now(), storage);
+      if (storage !== null) {
+        cycleEnd = loadCycleEnd(Date.now(), storage);
+      }
       tick();
     };
     const onStorage = (event: StorageEvent) => {
-      if (event.key === CYCLE_END_KEY) sync();
+      if (event.key === CYCLE_END_KEY) {
+        sync();
+      }
     };
     tick();
     const id = window.setInterval(tick, 1000);

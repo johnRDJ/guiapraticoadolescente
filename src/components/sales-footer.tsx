@@ -1,6 +1,8 @@
+import type { ReactElement } from "react";
+
 const links = ["Termos de Uso", "Política de Privacidade", "Suporte"];
 
-export function SalesFooter() {
+export function SalesFooter(): ReactElement {
   return (
     <footer className="site-footer">
       <div className="footer-inner">

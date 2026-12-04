@@ -26,7 +26,7 @@ describe("Preserved offer conditions", () => {
     expect(offerItems).toContain(
       "Direcionamento para transformar a queixa inicial em uma direção de investigação clara.",
     );
-    expect(offerItems.join(" ")).not.toMatch(/objetivos terapêuticos|não sei/);
+    expect(offerItems.join(" ")).not.toMatch(/objetivos terapêuticos|não sei/u);
   });
   it("keeps the three compact assurances below the purchase button", () => {
     expect(offerAssurances).toEqual(["ACESSO IMEDIATO", "COMPRA 100% SEGURA", "7 DIAS DE GARANTIA"]);

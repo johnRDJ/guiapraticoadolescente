@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SalesFooter } from "@/components/sales-footer";
-import { TestimonialsComments } from "@/components/testimonials-comments";
+import { TestimonialScreenshotsCarousel } from "@/components/testimonial-screenshots-carousel";
 import { GuidePreviewCarousel } from "@/components/guide-preview-carousel";
 import { OfferBar } from "@/components/offer-bar";
 import heroMockupAsset from "@/assets/hero-mockup.webp";
@@ -20,7 +20,8 @@ const bonus05Asset = bonus05AssetPointer;
 // Checkout page of the offer (Cakto).
 import { offerDetails, formatOfferPrice, offerItems, offerAssurances } from "@/lib/offer-details";
 const checkoutUrl = offerDetails.checkoutUrl;
-import { useEffect, useState, type SyntheticEvent } from "react";
+import { useState } from "react";
+import type { SyntheticEvent } from "react";
 import {
   Check,
   ChevronDown,
@@ -72,9 +73,11 @@ function ProductImage({
   alt: string;
   className?: string;
 }) {
-  const handleError = (event: SyntheticEvent<HTMLImageElement>) => {
+  const handleError = (event: SyntheticEvent<HTMLImageElement>): void => {
     const image = event.currentTarget;
-    if (!image.src.endsWith(fallback)) image.src = fallback;
+    if (!image.src.endsWith(fallback)) {
+      image.src = fallback;
+    }
   };
 
   return <img className={className} src={src} alt={alt} onError={handleError} width={720} height={720} loading="lazy" decoding="async" />;
@@ -180,7 +183,7 @@ function Home() {
           <h2 id="testimonials-title">O que dizem os profissionais <span>que já utilizam o guia</span></h2>
           <p>Veja o depoimento de quem já adquiriu e aplicou as ferramentas práticas do guia.</p>
         </div>
-        <TestimonialsComments />
+        <TestimonialScreenshotsCarousel />
       </section>
 
       <section id="oferta" className="dark-offer" aria-labelledby="offer-title">
@@ -265,7 +268,7 @@ function Home() {
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={answerId}
-                  onClick={() => setOpenFaq(isOpen ? null : index)}
+                  onClick={() => { setOpenFaq(isOpen ? null : index); }}
                 >
                   <span className="faq-question__icon"><CircleHelp size={18} /></span>
                   <span className="faq-question__text">{item.question}</span>

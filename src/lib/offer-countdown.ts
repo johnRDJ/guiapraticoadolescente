@@ -8,7 +8,9 @@ export type CountdownStorage = Pick<Storage, "getItem" | "setItem">;
 function readTimestamp(storage: CountdownStorage | null, key: string): number | null {
   try {
     const raw = storage?.getItem(key);
-    if (!raw) return null;
+    if (raw === null) {
+      return null;
+    }
     const value = Number(raw);
     return Number.isSafeInteger(value) && value > 0 ? value : null;
   } catch {
@@ -18,7 +20,9 @@ function readTimestamp(storage: CountdownStorage | null, key: string): number | 
 
 // Advance from the previous deadline, preserving elapsed time even across many cycles.
 export function advanceCycleEnd(cycleEnd: number, now: number): number {
-  if (now < cycleEnd) return cycleEnd;
+  if (now < cycleEnd) {
+    return cycleEnd;
+  }
   return cycleEnd + (Math.floor((now - cycleEnd) / CYCLE_MS) + 1) * CYCLE_MS;
 }
 
@@ -35,7 +39,9 @@ export function loadCycleEnd(now: number, storage: CountdownStorage | null): num
   const legacyStart = storedEnd === null ? readTimestamp(storage, LEGACY_START_KEY) : null;
   const previousEnd = storedEnd ?? (legacyStart === null ? now + CYCLE_MS : legacyStart + CYCLE_MS);
   const cycleEnd = advanceCycleEnd(previousEnd, now);
-  if (storedEnd !== cycleEnd) persistCycleEnd(cycleEnd, storage);
+  if (storedEnd !== cycleEnd) {
+    persistCycleEnd(cycleEnd, storage);
+  }
   return cycleEnd;
 }
 

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import type { ReactElement } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import page17ImagePointer from "@/assets/guia-previa-17.webp";
 const page17Image = page17ImagePointer;
@@ -16,28 +17,34 @@ const pages = [
   { page: 9, caption: "Quando ele responde ‘não sei’", width: 1024, height: 1536, src: page9Image },
 ];
 
-export function GuidePreviewCarousel() {
+export function GuidePreviewCarousel(): ReactElement {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
-  const goTo = (i: number) => {
+  const goTo = (i: number): void => {
     const next = (i + pages.length) % pages.length;
     const track = trackRef.current;
-    if (track) track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+    if (track !== null) {
+      track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+    }
     setIndex(next);
   };
 
-  const onScroll = () => {
+  const onScroll = (): void => {
     const track = trackRef.current;
-    if (!track) return;
+    if (track === null) {
+      return;
+    }
     const i = Math.round(track.scrollLeft / track.clientWidth);
-    if (i !== index) setIndex(i);
+    if (i !== index) {
+      setIndex(i);
+    }
   };
 
   return (
     <div className="guide-carousel" aria-roledescription="carrossel">
       <div className="guide-carousel__stage">
-        <button type="button" className="guide-carousel__arrow" aria-label="Página anterior" onClick={() => goTo(index - 1)}>
+        <button type="button" className="guide-carousel__arrow" aria-label="Página anterior" onClick={() => { goTo(index - 1); }}>
           <ChevronLeft size={18} />
         </button>
         <div className="guide-carousel__track" ref={trackRef} onScroll={onScroll}>
@@ -47,14 +54,14 @@ export function GuidePreviewCarousel() {
             </figure>
           ))}
         </div>
-        <button type="button" className="guide-carousel__arrow" aria-label="Próxima página" onClick={() => goTo(index + 1)}>
+        <button type="button" className="guide-carousel__arrow" aria-label="Próxima página" onClick={() => { goTo(index + 1); }}>
           <ChevronRight size={18} />
         </button>
       </div>
       <p className="guide-carousel__caption">{pages[index]?.caption}</p>
       <div className="guide-carousel__dots">
         {pages.map((p, i) => (
-          <button type="button" key={p.page} aria-label={`Ver página ${p.page}`} aria-current={i === index} className={i === index ? "is-active" : ""} onClick={() => goTo(i)} />
+          <button type="button" key={p.page} aria-label={`Ver página ${p.page}`} aria-current={i === index} className={i === index ? "is-active" : ""} onClick={() => { goTo(i); }} />
         ))}
       </div>
     </div>

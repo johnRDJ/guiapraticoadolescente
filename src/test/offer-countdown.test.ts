@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { advanceCycleEnd, CYCLE_END_KEY, CYCLE_MS, formatRemaining, loadCycleEnd, remainingUntil, type CountdownStorage } from "../lib/offer-countdown";
+import { advanceCycleEnd, CYCLE_END_KEY, CYCLE_MS, formatRemaining, loadCycleEnd, remainingUntil } from "../lib/offer-countdown";
+import type { CountdownStorage } from "../lib/offer-countdown";
 
 function makeStorage(entries: Record<string, string> = {}): CountdownStorage {
   const values = new Map(Object.entries(entries));

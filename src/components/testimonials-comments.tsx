@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { ReactElement } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { BadgeCheck, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,35 +27,46 @@ const testimonials = [
   },
 ];
 
-export function TestimonialsComments() {
+export function TestimonialsComments(): ReactElement {
   const [viewportRef, api] = useEmblaCarousel({ loop: true, align: "start" });
   const [selected, setSelected] = useState(0);
 
   useEffect(() => {
-    if (!api) return;
-    const updateSelected = () => setSelected(api.selectedScrollSnap());
-    updateSelected();
-    api.on("select", updateSelected).on("reInit", updateSelected);
+    if (api !== undefined) {
+      const updateSelected = (): void => {
+        setSelected(api.selectedScrollSnap());
+      };
+      updateSelected();
+      api.on("select", updateSelected).on("reInit", updateSelected);
+      return () => {
+        api.off("select", updateSelected).off("reInit", updateSelected);
+      };
+    }
     return () => {
-      api.off("select", updateSelected).off("reInit", updateSelected);
+      // No carousel API yet, so there is nothing to unsubscribe from.
     };
   }, [api]);
 
-  const scroll = (direction: "previous" | "next") => {
+  const scroll = (direction: "previous" | "next"): void => {
     const immediate = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (direction === "previous") api?.scrollPrev(immediate);
-    else api?.scrollNext(immediate);
+    if (direction === "previous") {
+      api?.scrollPrev(immediate);
+    } else {
+      api?.scrollNext(immediate);
+    }
   };
 
   return (
     <div className="testimonial-comments" role="region" aria-label="Depoimentos de profissionais" aria-roledescription="carrossel"
       onKeyDown={(event) => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+          return;
+        }
         event.preventDefault();
         scroll(event.key === "ArrowLeft" ? "previous" : "next");
       }}>
       <div className="testimonial-comments__row">
-        <Button variant="outline" size="icon" className="testimonial-comments__arrow testimonial-comments__arrow--prev" aria-label="Depoimento anterior" title="Depoimento anterior" onClick={() => scroll("previous")}><ChevronLeft size={20} /></Button>
+        <Button variant="outline" size="icon" className="testimonial-comments__arrow testimonial-comments__arrow--prev" aria-label="Depoimento anterior" title="Depoimento anterior" onClick={() => { scroll("previous"); }}><ChevronLeft size={20} /></Button>
         <div className="testimonial-comments__viewport" ref={viewportRef}>
           <div className="testimonial-comments__track">
       {testimonials.map(({ name, initials, comment }, index) => (
@@ -62,7 +74,7 @@ export function TestimonialsComments() {
         <article className="testimonial-comment" aria-label={`Depoimento de ${name}`}>
           <div className="testimonial-comment__header">
             <span className="testimonial-comment__stars" aria-label="5 de 5 estrelas">
-              {Array.from({ length: 5 }, (_, index) => <Star key={index} size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />)}
+              {Array.from({ length: 5 }, (_, starIndex) => <Star key={starIndex} size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />)}
             </span>
             <span className="testimonial-comment__verified"><BadgeCheck size={14} aria-hidden="true" /> Compra Verificada</span>
           </div>
@@ -79,7 +91,7 @@ export function TestimonialsComments() {
       ))}
           </div>
         </div>
-        <Button variant="outline" size="icon" className="testimonial-comments__arrow testimonial-comments__arrow--next" aria-label="Próximo depoimento" title="Próximo depoimento" onClick={() => scroll("next")}><ChevronRight size={20} /></Button>
+        <Button variant="outline" size="icon" className="testimonial-comments__arrow testimonial-comments__arrow--next" aria-label="Próximo depoimento" title="Próximo depoimento" onClick={() => { scroll("next"); }}><ChevronRight size={20} /></Button>
         <div className="testimonial-comments__dots">
         {testimonials.map(({ name }, index) => (
           <Button key={name} variant="ghost" size="icon" className="testimonial-comments__dot" aria-label={`Ver depoimento de ${name}`} title={`Ver depoimento de ${name}`} aria-current={selected === index ? "true" : "false"}

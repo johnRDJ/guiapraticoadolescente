@@ -10,6 +10,12 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Pin the deploy target so `bun run build` outside Lovable's own build
+  // environment always emits the static build into `dist/` (the Netlify publish
+  // directory) instead of relying on Nitro's zero-config preset detection.
+  // Inside a Lovable build this is overridden: that environment forces the
+  // cloudflare-module preset and its own output layout.
+  nitro: { preset: "netlify" },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

@@ -6,7 +6,7 @@ export const offerDetails = {
   checkoutUrl: "https://pay.cakto.com.br/pwcar69_1217800",
 } as const;
 
-export const formatOfferPrice = (price: number) => price.toFixed(2).replace(".", ",");
+export const formatOfferPrice = (price: number): string => price.toFixed(2).replace(".", ",");
 
 export const offerAssurances = [
   "ACESSO IMEDIATO",
