@@ -15,7 +15,7 @@ const slides = [
   { src: mariana, width: 720, height: 1279, name: "Mariana" },
   { src: juliana, width: 650, height: 1154, name: "Juliana" },
   { src: beatriz, width: 720, height: 1279, name: "Beatriz" },
-  { src: rafaela, width: 901, height: 1600, name: "Rafaela" },
+  { src: rafaela, width: 941, height: 1670, name: "Rafaela" },
 ];
 
 export function TestimonialScreenshotsCarousel(): ReactElement {

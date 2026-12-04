@@ -180,7 +180,7 @@ function Home() {
 
       <section id="testimonios" className="section testimonials-section" aria-labelledby="testimonials-title">
         <div className="section-heading">
-          <h2 id="testimonials-title">O que dizem os profissionais <span>que já utilizam o guia</span></h2>
+          <h2 id="testimonials-title">O que dizem as colegas de profissão <span>que já utilizam o guia</span></h2>
           <p>Veja o depoimento de quem já adquiriu e aplicou as ferramentas práticas do guia.</p>
         </div>
         <TestimonialScreenshotsCarousel />
