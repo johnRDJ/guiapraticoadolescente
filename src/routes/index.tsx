@@ -136,6 +136,23 @@ function Home() {
             </article>
           ))}
         </div>
+        <section id="para-quem" className="audience-section" aria-labelledby="audience-title">
+          <div className="section-heading section-heading--tight">
+            <h2 id="audience-title">Para quem é este guia</h2>
+          </div>
+          <div className="audience-grid">
+            <article className="audience-card audience-card--primary">
+              <h3>Este guia foi feito para você que:</h3>
+              <ul>
+                <li><CircleCheck size={18} aria-hidden="true" /><span>Já atende adolescentes, mas sente insegurança em conduzir as sessões</span></li>
+                <li><CircleCheck size={18} aria-hidden="true" /><span>Está começando a atender esse público e quer saber por onde começar</span></li>
+                <li><CircleCheck size={18} aria-hidden="true" /><span>Trava na primeira sessão ou quando o adolescente responde "não sei"</span></li>
+                <li><CircleCheck size={18} aria-hidden="true" /><span>Quer um material de consulta rápida, com fichas para usar durante o atendimento</span></li>
+                <li><CircleCheck size={18} aria-hidden="true" /><span>É psicólogo(a), terapeuta ou estudante de Psicologia, de qualquer abordagem</span></li>
+              </ul>
+            </article>
+          </div>
+        </section>
         <div className="guide-previews" role="group" aria-labelledby="guide-previews-title">
           <h3 id="guide-previews-title">Veja um pouco por dentro</h3>
           <p>Um material prático, feito para consultar durante a sessão, com fichas de trabalho para preencher ao longo dos atendimentos.</p>
