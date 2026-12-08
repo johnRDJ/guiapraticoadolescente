@@ -121,7 +121,7 @@ function Home() {
           </p>
           <div className="hero__actions">
             <a className="cta-button" href="#oferta">
-              <span>QUERO GARANTIR MEU ACESSO</span>
+              <span>QUERO GARANTIR MEU GUIA</span>
             </a>
             <p className="hero__note"><Zap size={14} fill="currentColor" /> ACESSO IMEDIATO <span>+</span> <Gift size={14} /> 5 BÔNUS GRATUITOS
             </p>
@@ -167,7 +167,7 @@ function Home() {
         </div>
         <div className="benefits-offer-action">
           <Button asChild className="cta-button section-offer-button">
-            <a href="#oferta"><span>QUERO GARANTIR MEU ACESSO</span></a>
+            <a href="#oferta"><span>QUERO GARANTIR MEU GUIA</span></a>
           </Button>
         </div>
       </section>
@@ -230,7 +230,7 @@ function Home() {
           <hr />
           <a className="cta-button dark-offer__cta" href={checkoutUrl} target="_blank" rel="noopener noreferrer"
             suppressHydrationWarning>
-            <span>QUERO GARANTIR MEU ACESSO</span>
+            <span>QUERO GARANTIR MEU GUIA</span>
           </a>
           <p className="dark-offer__secure">
             <Lock size={11} />
@@ -303,7 +303,7 @@ function Home() {
           })}
         </div>
         <div className="faq-cta">
-          <Button asChild className="cta-button"><a href="#oferta"><span>QUERO GARANTIR MEU ACESSO AGORA</span></a></Button>
+          <Button asChild className="cta-button"><a href="#oferta"><span>QUERO GARANTIR MEU GUIA AGORA</span></a></Button>
         </div>
       </section>
 
