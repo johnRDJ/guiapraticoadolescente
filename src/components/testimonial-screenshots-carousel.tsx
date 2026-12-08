@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import beatriz from "@/assets/depoimento-beatriz.webp";
-import mariana from "@/assets/depoimento-mariana.webp";
-import juliana from "@/assets/depoimento-juliana.webp";
-import rafaela from "@/assets/depoimento-rafaela.webp";
+import beatrizData from "@/assets/depoimento-instagram-beatriz.webp";
+const beatriz = beatrizData;
+import marianaData from "@/assets/depoimento-instagram-mariana.webp";
+const mariana = marianaData;
+import julianaData from "@/assets/depoimento-instagram-juliana.webp";
+const juliana = julianaData;
+import rafaelaData from "@/assets/depoimento-instagram-rafaela.webp";
+const rafaela = rafaelaData;
 
 /** Tempo entre um depoimento e o próximo (ms). */
 export const AUTOPLAY_DELAY_MS = 3000;
@@ -12,9 +16,9 @@ export const AUTOPLAY_DELAY_MS = 3000;
 export const RESUME_AFTER_INTERACTION_MS = 4000;
 
 const slides = [
-  { src: mariana, width: 720, height: 1279, name: "Mariana" },
-  { src: juliana, width: 650, height: 1154, name: "Juliana" },
-  { src: beatriz, width: 720, height: 1279, name: "Beatriz" },
+  { src: mariana, width: 941, height: 1672, name: "Mariana" },
+  { src: juliana, width: 942, height: 1670, name: "Juliana" },
+  { src: beatriz, width: 941, height: 1672, name: "Beatriz" },
   { src: rafaela, width: 941, height: 1670, name: "Rafaela" },
 ];
 
@@ -151,7 +155,7 @@ export function TestimonialScreenshotsCarousel(): ReactElement {
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  alt={`Print de conversa no WhatsApp com o depoimento de ${s.name}`}
+                  alt={`Print de conversa no Instagram com o depoimento de ${s.name}`}
                   className={`mx-auto block h-auto w-full max-w-[325px] rounded-2xl shadow-lg select-none ${reducedMotion ? "" : "transition-[transform,opacity] duration-300"}`}
                   style={{ aspectRatio: `${s.width} / ${s.height}`, transform: `scale(${active ? 1 : 0.9})`, opacity: active ? 1 : 0.45 }}
                 />

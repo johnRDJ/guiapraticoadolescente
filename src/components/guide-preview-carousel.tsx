@@ -1,20 +1,24 @@
 import { useRef, useState } from "react";
 import type { ReactElement } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import page17ImagePointer from "@/assets/guia-previa-17.webp";
+import page17ImagePointerData from "@/assets/guia-previa-17.webp";
+const page17ImagePointer = page17ImagePointerData;
 const page17Image = page17ImagePointer;
-import page9ImagePointer from "@/assets/guia-previa-9.webp";
+import page9ImagePointerData from "@/assets/guia-previa-9.webp";
+const page9ImagePointer = page9ImagePointerData;
 const page9Image = page9ImagePointer;
-import page5ImagePointer from "@/assets/guia-previa-5.webp";
+import page5ImagePointerData from "@/assets/guia-previa-5.webp";
+const page5ImagePointer = page5ImagePointerData;
 const page5Image = page5ImagePointer;
-import page19ImagePointer from "@/assets/guia-previa-19.webp";
+import page19ImagePointerData from "@/assets/guia-previa-19.webp";
+const page19ImagePointer = page19ImagePointerData;
 const page19Image = page19ImagePointer;
 
 const pages = [
+  { page: 9, caption: "Quando ele responde ‘não sei’", width: 1024, height: 1536, src: page9Image },
   { page: 5, caption: "A primeira sessão", width: 1055, height: 1491, src: page5Image },
   { page: 17, caption: "Da queixa à direção de investigação", width: 1357, height: 1920, src: page17Image },
   { page: 19, caption: "Uma estrutura simples", width: 1024, height: 1536, src: page19Image },
-  { page: 9, caption: "Quando ele responde ‘não sei’", width: 1024, height: 1536, src: page9Image },
 ];
 
 export function GuidePreviewCarousel(): ReactElement {

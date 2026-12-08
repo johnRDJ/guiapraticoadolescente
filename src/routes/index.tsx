@@ -4,18 +4,25 @@ import { SalesFooter } from "@/components/sales-footer";
 import { TestimonialScreenshotsCarousel } from "@/components/testimonial-screenshots-carousel";
 import { GuidePreviewCarousel } from "@/components/guide-preview-carousel";
 import { OfferBar } from "@/components/offer-bar";
-import heroMockupAsset from "@/assets/hero-mockup.webp";
-import authorPhotoPointer from "@/assets/autora-annie.webp";
+import heroMockupAssetData from "@/assets/hero-mockup.webp";
+const heroMockupAsset = heroMockupAssetData;
+import authorPhotoPointerData from "@/assets/autora-annie.webp";
+const authorPhotoPointer = authorPhotoPointerData;
 const authorPhoto = authorPhotoPointer;
-import bonus01AssetPointer from "@/assets/bonus-01-checklist.webp";
+import bonus01AssetPointerData from "@/assets/bonus-01-checklist.webp";
+const bonus01AssetPointer = bonus01AssetPointerData;
 const bonus01Asset = bonus01AssetPointer;
-import bonus02AssetPointer from "@/assets/bonus-02-estrategias.webp";
+import bonus02AssetPointerData from "@/assets/bonus-02-estrategias.webp";
+const bonus02AssetPointer = bonus02AssetPointerData;
 const bonus02Asset = bonus02AssetPointer;
-import bonus03AssetPointer from "@/assets/bonus-03-mapa.webp";
+import bonus03AssetPointerData from "@/assets/bonus-03-mapa.webp";
+const bonus03AssetPointer = bonus03AssetPointerData;
 const bonus03Asset = bonus03AssetPointer;
-import bonus04AssetPointer from "@/assets/bonus-04-conceitualizacao.webp";
+import bonus04AssetPointerData from "@/assets/bonus-04-conceitualizacao.webp";
+const bonus04AssetPointer = bonus04AssetPointerData;
 const bonus04Asset = bonus04AssetPointer;
-import bonus05AssetPointer from "@/assets/bonus-05-ficha-registro.webp";
+import bonus05AssetPointerData from "@/assets/bonus-05-ficha-registro.webp";
+const bonus05AssetPointer = bonus05AssetPointerData;
 const bonus05Asset = bonus05AssetPointer;
 // Checkout page of the offer (Cakto).
 import { offerDetails, formatOfferPrice, offerItems, offerAssurances } from "@/lib/offer-details";
@@ -38,15 +45,15 @@ import {
 } from "lucide-react";
 
 const benefits = [
-  { icon: Compass, title: "Entenda a dinâmica do atendimento com adolescentes", text: "Compreenda o que muda em relação ao atendimento de adultos, como funciona a dinâmica entre pais e adolescente e como estruturar os primeiros encontros, preservando o espaço de confiança do adolescente." },
-  { icon: HeartHandshake, title: "Construa vínculo e favoreça a comunicação", text: "Aprenda a desenvolver uma relação de confiança com o adolescente e a abrir espaço para o diálogo, compreendendo o que pode estar por trás das dificuldades de comunicação." },
-  { icon: Search, title: "Investigue as diferentes áreas da vida do adolescente", text: "Tenha clareza sobre o que observar e perguntar sobre emoções, família, escola, amizades, rotina e uso de telas, compreendendo como esses contextos podem influenciar seu comportamento e suas dificuldades." },
-  { icon: ClipboardList, title: "Organize o caso e conduza as sessões com mais direção", text: "Aprenda a preparar os encontros, identificar o que precisa ser aprofundado e organizar as informações coletadas para transformar a queixa inicial em direção de investigação e próximos passos." },
+  { icon: Compass, title: "Entenda a lógica do atendimento a adolescentes", text: "Saiba o que muda em relação ao atendimento de adultos, como lidar com a diferença entre quem pede a terapia (os pais) e quem está na sala (o adolescente), preservando o espaço de confiança dele, e como estruturar as primeiras sessões." },
+  { icon: HeartHandshake, title: "Crie vínculo mesmo com o adolescente que não quer falar", text: "Aprenda a reconhecer o que costuma estar por trás do silêncio, das respostas curtas, da vergonha e do aparente desinteresse, e como abrir espaço sem pressionar nem interrogar." },
+  { icon: Search, title: "Saiba o que investigar em cada área da vida dele", text: "Tenha clareza sobre o que observar e perguntar sobre emoções, escola, família, amizades, rotina e uso de telas, para não sair da sessão com a sensação de que “faltou perguntar alguma coisa”." },
+  { icon: ClipboardList, title: "Compreenda o contexto familiar e escolar e saiba como lidar com pais e responsáveis", text: "Orientações para organizar o contato com a família, ouvir os responsáveis sem perder o espaço do adolescente e entender como o contexto influencia o caso." },
 ];
 
 export const bonuses = [
   { number: "01", title: "Checklist da Primeira Sessão com Adolescente", text: "Roteiro prático para imprimir ou ter na tela durante a primeira consulta, garantindo que nada essencial seja esquecido: acolhimento, combinados, sigilo, queixa, contexto e próximos passos.", value: "R$ 97,00", image: bonus01Asset, fallback: bonus01Asset, alt: "Mockup do Checklist da Primeira Sessão com Adolescente", tone: "sage" },
-  { number: "02", title: "20 Estratégias para Quando o Adolescente Não Quer Falar", text: "Compilado de 20 perguntas, abordagens e frases para conduzir a conversa e favorecer o diálogo com o adolescente, sem forçar e sem deixar a sessão travar.", value: "R$ 37,00", image: bonus02Asset, fallback: bonus02Asset, alt: "Mockup das 20 Estratégias para Quando o Adolescente Não Quer Falar", tone: "blue" },
+  { number: "02", title: "20 Estratégias para Quando o Adolescente Não Quer Falar", text: "Compilado de 20 perguntas, abordagens e frases para lidar com silêncio, respostas curtas, “não sei”, resistência e dificuldade de comunicação, sem forçar e sem deixar a sessão travar.", value: "R$ 37,00", image: bonus02Asset, fallback: bonus02Asset, alt: "Mockup das 20 Estratégias para Quando o Adolescente Não Quer Falar", tone: "blue" },
   { number: "03", title: "Mapa de Investigação do Adolescente", text: "Uma ferramenta visual para organizar as áreas relevantes da vida do adolescente (emoções, família, escola, amizades, rotina, saúde e interesses) e identificar o que já sabe e o que ainda precisa investigar.", value: "R$ 27,00", image: bonus03Asset, fallback: bonus03Asset, alt: "Mockup do Mapa de Investigação do Adolescente", tone: "gold" },
   { number: "04", title: "Modelo de Conceitualização do Adolescente", text: "Organize as informações coletadas e transforme dados soltos em uma visão estruturada do caso e das suas hipóteses de trabalho.", value: "R$ 36,00", image: bonus04Asset, fallback: bonus04Asset, alt: "Mockup do Modelo de Conceitualização do Adolescente", tone: "plum" },
   { number: "05", title: "Ficha de Registro de Sessão com Adolescente", text: "Registre cada sessão em 5 minutos, sem precisar reler tudo na semana seguinte. Ficha editável com o que observar, perguntar, considerar e o próximo passo, com exemplo preenchido e painel das 10 primeiras sessões.", value: "R$ 27,00", image: bonus05Asset, fallback: bonus05Asset, alt: "Mockup da Ficha de Registro de Sessão com Adolescente", tone: "sage" },
@@ -110,7 +117,7 @@ function Home() {
           <h1 id="hero-title">Guia prático para psicólogos e terapeutas <span>atenderem adolescentes</span></h1>
           <img className="hero__mockup" src={heroMockupAsset} width="1254" height="1254" alt="Kit do Guia Prático para Atender Adolescentes com os 5 bônus" fetchPriority="high" />
           <p className="hero__subtitle">
-            Tenha mais clareza para estruturar os atendimentos, investigar diferentes áreas da vida do adolescente e conduzir a primeira sessão com mais segurança.
+            Tenha mais clareza para estruturar os atendimentos e conduzir as sessões com mais segurança.
           </p>
           <div className="hero__actions">
             <a className="cta-button" href="#oferta">
@@ -144,9 +151,9 @@ function Home() {
             <article className="audience-card audience-card--primary">
               <h3>Este guia foi feito para você que:</h3>
               <ul>
+                <li><CircleCheck size={18} aria-hidden="true" /><span>Trava na primeira sessão ou quando o adolescente responde “não sei”</span></li>
                 <li><CircleCheck size={18} aria-hidden="true" /><span>Já atende adolescentes, mas sente insegurança em conduzir as sessões</span></li>
                 <li><CircleCheck size={18} aria-hidden="true" /><span>Está começando a atender esse público e quer saber por onde começar</span></li>
-                <li><CircleCheck size={18} aria-hidden="true" /><span>Trava na primeira sessão ou quando o adolescente responde "não sei"</span></li>
                 <li><CircleCheck size={18} aria-hidden="true" /><span>Quer um material de consulta rápida, com fichas para usar durante o atendimento</span></li>
                 <li><CircleCheck size={18} aria-hidden="true" /><span>É psicólogo(a), terapeuta ou estudante de Psicologia, de qualquer abordagem</span></li>
               </ul>
@@ -198,7 +205,6 @@ function Home() {
       <section id="testimonios" className="section testimonials-section" aria-labelledby="testimonials-title">
         <div className="section-heading">
           <h2 id="testimonials-title">O que dizem as colegas de profissão <span>que já utilizam o guia</span></h2>
-          <p>Veja o depoimento de quem já adquiriu e aplicou as ferramentas práticas do guia.</p>
         </div>
         <TestimonialScreenshotsCarousel />
       </section>

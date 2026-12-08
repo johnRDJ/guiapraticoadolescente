@@ -17,9 +17,9 @@ export const offerAssurances = [
 export const offerItems = [
   "Guia digital completo, direto ao ponto e aplicável à prática clínica.",
   "Estrutura do que observar, perguntar e priorizar nas primeiras sessões com adolescentes.",
-  "Orientações para favorecer o vínculo e compreender as dificuldades de comunicação do adolescente.",
+  "Orientações para lidar com silêncio, “não sei”, respostas curtas, vergonha e resistência.",
   "Caminhos para investigar o contexto familiar e escolar e compreender a relação com pais e responsáveis.",
-  "Direcionamento para transformar a queixa inicial em uma direção de investigação clara.",
+  "Direcionamento para transformar a queixa inicial em objetivos terapêuticos claros.",
   "Ferramentas para organizar o caso e definir os próximos passos.",
   "5 materiais complementares inclusos gratuitamente.",
 ] as const;

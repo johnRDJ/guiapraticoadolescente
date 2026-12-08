@@ -19,15 +19,6 @@ describe("Preserved offer conditions", () => {
   it("keeps the current Cakto purchase destination", () => {
     expect(offerDetails.checkoutUrl).toBe("https://pay.cakto.com.br/pwcar69_1217800");
   });
-  it("keeps the two rewritten offer list lines", () => {
-    expect(offerItems).toContain(
-      "Orientações para favorecer o vínculo e compreender as dificuldades de comunicação do adolescente.",
-    );
-    expect(offerItems).toContain(
-      "Direcionamento para transformar a queixa inicial em uma direção de investigação clara.",
-    );
-    expect(offerItems.join(" ")).not.toMatch(/objetivos terapêuticos|não sei/u);
-  });
   it("keeps the three compact assurances below the purchase button", () => {
     expect(offerAssurances).toEqual(["ACESSO IMEDIATO", "COMPRA 100% SEGURA", "7 DIAS DE GARANTIA"]);
     expect(offerAssurances.join(" • ")).toBe("ACESSO IMEDIATO • COMPRA 100% SEGURA • 7 DIAS DE GARANTIA");

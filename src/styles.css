@@ -363,9 +363,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
 .bonus-card__body { padding: 17px 17px 16px; }
 .bonus-card h3 { min-height: 42px; margin: 0 0 9px; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 800; line-height: 1.43; letter-spacing: -.018em; }
 .bonus-card p { min-height: 62px; margin: 0; color: var(--site-tone-77); font-size: 11px; line-height: 1.64; }
-.bonus-card__value { margin-top: 15px; padding-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; border-top: 1px solid var(--site-tone-78); color: var(--site-tone-79); font-size: 10px; }
+.bonus-card__value { margin-top: 15px; padding-top: 12px; display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; gap: 7px; border-top: 1px solid var(--site-tone-78); color: var(--site-tone-79); font-size: 10px; }
 .bonus-card__value strong { color: var(--site-tone-80); font-size: 12px; }
-.bonus-included { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--site-tone-81); font-size: 10px; font-weight: 800; }
+.bonus-included { margin-left: auto; display: inline-flex; white-space: nowrap; align-items: center; gap: 4px; color: var(--site-tone-81); font-size: 10px; font-weight: 800; }
 /* Fifth bonus: spans the full row below the other four, image kept at the same square size as the others. */
 .bonus-card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: calc((100% - 57px) / 4) minmax(0, 1fr); }
 .bonus-card--wide .bonus-card__image-wrap { padding: 12px; display: flex; align-items: center; }
@@ -593,9 +593,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
   .bonus-card__body { padding: 13px 12px; }
   .bonus-card h3 { font-size: 12px; line-height: 1.38; }
   .bonus-card p { font-size: 10px; line-height: 1.55; }
-  .bonus-card__value { margin-top: 11px; gap: 5px; font-size: 8px; }
-  .bonus-card__value strong { font-size: 10px; }
-  .bonus-included { font-size: 9px; }
+  .bonus-card__value { margin-top: 11px; gap: 4px; font-size: min(8px, 2.05vw); margin-inline: -6px; padding-inline: 6px; }
+  .bonus-card__value strong { font-size: min(10px, 2.55vw); }
+  .bonus-included { font-size: min(9px, 2.3vw); }
+  .bonus-card--wide .bonus-card__body .bonus-card__value { width: calc(100% + 12px); }
   .bonus-total { padding: 12px; gap: 9px; flex-wrap: wrap; }
   .bonus-total__icon { width: 31px; height: 31px; }
   .bonus-total p { font-size: 10px; }
@@ -657,8 +658,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
   .hero__note { font-size: 8px; }
   .benefit-card { padding: 14px 12px; }
   .benefit-card h3 { font-size: 11px; letter-spacing: -.015em; word-spacing: .05em; }
-  .bonus-card__value > span:first-child { width: 100%; }
-  .bonus-included { margin-left: 0; }
   .bonus-total__tag { margin-left: 0; }
   .footer-nav { gap: 5px 7px; font-size: 10.5px; }
   .footer-nav__item { gap: 6px; }
@@ -826,3 +825,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--site-tone-16); 
 @media (max-width: 480px) { .offer-bar { gap: 10px; padding: 7px 10px; } .offer-bar__lead { gap: 7px; } .offer-bar__dot { width: 8px; height: 8px; } .offer-bar__bolt { width: 14px; height: 14px; } .offer-bar__text { font-size: 12px; } .offer-bar__timer { padding: 4px 8px; font-size: 12px; letter-spacing: .04em; } .offer-bar__sep { margin: 0 4px; } }
 @media (max-width: 340px) { .offer-bar__dot { display: none; } .offer-bar__text { font-size: 11px; } }
 
+
+/* Mobile hero title: smaller, at most 3 lines, tighter spacing (desktop untouched). */
+@media (max-width: 480px) {
+  .hero h1 { margin: 8px auto 6px; font-size: clamp(27px, 7.6vw, 33px); line-height: 1.08; }
+}
